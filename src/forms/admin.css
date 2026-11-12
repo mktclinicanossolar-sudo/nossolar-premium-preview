@@ -842,3 +842,94 @@ body {
   font-weight: 500;
   font-style: italic;
 }
+
+/* ---------- Excluir resposta ---------- */
+.ad-delete {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.ad-delete-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 100px;
+  border: 1.5px solid #f2c9c5;
+  color: var(--danger);
+  font-size: 13.5px;
+  font-weight: 700;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+@media (hover: hover) {
+  .ad-delete-btn:hover {
+    background: #fdeceb;
+    border-color: var(--danger);
+  }
+}
+.ad-delete-confirm {
+  padding: 14px;
+  border-radius: 18px;
+  background: #fdeceb;
+  color: #6e2a24;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.ad-delete-confirm strong {
+  color: #8f2f28;
+}
+.ad-delete-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+.ad-delete-cancel,
+.ad-delete-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 9px 16px;
+  border-radius: 100px;
+  font-size: 13.5px;
+  font-weight: 750;
+}
+.ad-delete-cancel {
+  background: #fff;
+  border: 1px solid #f2c9c5;
+  color: var(--ink);
+}
+.ad-delete-go {
+  background: var(--danger);
+  color: #fff;
+  box-shadow: 0 8px 18px #c2453c33;
+}
+.ad-delete-go:disabled,
+.ad-delete-cancel:disabled {
+  opacity: 0.7;
+}
+.ad-toast {
+  position: fixed;
+  z-index: 40;
+  left: 50%;
+  bottom: calc(22px + env(safe-area-inset-bottom));
+  translate: -50% 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 18px;
+  border-radius: 100px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 14px 34px #183d4840;
+  white-space: nowrap;
+}
+.ad-toast svg {
+  color: var(--mint);
+}

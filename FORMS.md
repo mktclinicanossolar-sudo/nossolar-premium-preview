@@ -3,7 +3,7 @@
 Página separada do site, acessível só pelo link direto `https://clinicanossolar.com.br/forms`. Nenhum menu, rodapé ou link do site aponta para ela. As páginas têm `noindex, nofollow`, a Vercel envia `X-Robots-Tag: noindex, nofollow, noarchive` e o sitemap continua sem esse endereço.
 
 - `/forms`: questionário feito para celular (no computador aparece centralizado, em largura de celular). Uma pergunta por tela, barra de progresso, revisão antes do envio e tela de agradecimento animada. As animações respeitam `prefers-reduced-motion`.
-- `/forms/admin`: painel protegido por senha, com contagens, gráficos das perguntas de múltipla escolha (toque numa barra para filtrar), leitura das respostas abertas, lista por pessoa, filtros por período, identificação e resposta, busca e exportação CSV (abre direto no Excel).
+- `/forms/admin`: painel protegido por senha, com contagens, gráficos das perguntas de múltipla escolha (toque numa barra para filtrar), leitura das respostas abertas, lista por pessoa, exclusão de respostas (com confirmação, para apagar testes), filtros por período, identificação e resposta, busca e exportação CSV (abre direto no Excel).
 
 ## Anonimato
 

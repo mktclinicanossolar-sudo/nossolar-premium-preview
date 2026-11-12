@@ -15,6 +15,8 @@ import {
 import {
   BarChart3,
   Download,
+  Trash2,
+  CheckCircle2,
   Eye,
   EyeOff,
   Filter,
@@ -234,6 +236,12 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
   const [search, setSearch] = useState("");
   const [open, setOpen] = useState<StoredResponse | null>(null);
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const [toast, setToast] = useState("");
+  useEffect(() => {
+    if (!toast) return;
+    const t = setTimeout(() => setToast(""), 2800);
+    return () => clearTimeout(t);
+  }, [toast]);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -651,7 +659,30 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
         )}
       </main>
 
-      <ResponseDetail response={open} onClose={() => setOpen(null)} />
+      <ResponseDetail
+        response={open}
+        onClose={() => setOpen(null)}
+        onUnauthorized={onLogout}
+        onDeleted={(id) => {
+          setResponses((list) => list?.filter((r) => r.id !== id) ?? list);
+          setOpen(null);
+          setToast("Resposta excluída");
+        }}
+      />
+      <AnimatePresence>
+        {toast && (
+          <motion.div
+            className="ad-toast"
+            role="status"
+            initial={{ opacity: 0, y: 24, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 16, scale: 0.98 }}
+            transition={spring}
+          >
+            <CheckCircle2 size={18} aria-hidden /> {toast}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
@@ -1022,10 +1053,44 @@ function ResponseList({
 function ResponseDetail({
   response,
   onClose,
+  onDeleted,
+  onUnauthorized,
 }: {
   response: StoredResponse | null;
   onClose: () => void;
+  onDeleted: (id: string) => void;
+  onUnauthorized: () => void;
 }) {
+  const [confirming, setConfirming] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState("");
+  useEffect(() => {
+    setConfirming(false);
+    setDeleteError("");
+  }, [response?.id]);
+
+  async function remove() {
+    if (!response) return;
+    setDeleting(true);
+    setDeleteError("");
+    try {
+      const res = await fetch(
+        "/api/forms/responses?id=" + encodeURIComponent(response.id),
+        { method: "DELETE", credentials: "same-origin" },
+      );
+      if (res.status === 401) return onUnauthorized();
+      const data = (await res.json().catch(() => ({}))) as { error?: string };
+      // 404: já tinha sido excluída; basta tirar da tela.
+      if (!res.ok && res.status !== 404)
+        throw new Error(data.error || "Não foi possível excluir.");
+      onDeleted(response.id);
+    } catch (e) {
+      setDeleteError((e as Error).message);
+    } finally {
+      setDeleting(false);
+    }
+  }
+
   useEffect(() => {
     if (!response) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
@@ -1102,6 +1167,75 @@ function ResponseDetail({
                   </dl>
                 </section>
               ))}
+              <div className="ad-delete">
+                <AnimatePresence mode="wait" initial={false}>
+                  {!confirming ? (
+                    <motion.button
+                      key="ask"
+                      type="button"
+                      className="ad-delete-btn"
+                      onClick={() => setConfirming(true)}
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -6 }}
+                      whileTap={{ scale: 0.97 }}
+                    >
+                      <Trash2 size={16} aria-hidden /> Excluir esta resposta
+                    </motion.button>
+                  ) : (
+                    <motion.div
+                      key="confirm"
+                      className="ad-delete-confirm"
+                      role="alertdialog"
+                      aria-labelledby="ad-delete-title"
+                      initial={{ opacity: 0, scale: 0.97 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.97 }}
+                      transition={spring}
+                    >
+                      <p id="ad-delete-title">
+                        <strong>Excluir definitivamente?</strong> A resposta
+                        some do painel, dos gráficos e do CSV. Não dá para
+                        desfazer.
+                      </p>
+                      {deleteError && (
+                        <p className="nl-error-inline" role="alert">
+                          {deleteError}
+                        </p>
+                      )}
+                      <div className="ad-delete-actions">
+                        <button
+                          type="button"
+                          className="ad-delete-cancel"
+                          onClick={() => setConfirming(false)}
+                          disabled={deleting}
+                          autoFocus
+                        >
+                          Cancelar
+                        </button>
+                        <motion.button
+                          type="button"
+                          className="ad-delete-go"
+                          onClick={remove}
+                          disabled={deleting}
+                          whileTap={{ scale: 0.96 }}
+                        >
+                          {deleting ? (
+                            <Loader2
+                              size={16}
+                              className="nl-spin"
+                              aria-hidden
+                            />
+                          ) : (
+                            <Trash2 size={16} aria-hidden />
+                          )}
+                          {deleting ? "Excluindo…" : "Excluir"}
+                        </motion.button>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
             </div>
           </motion.div>
         </>

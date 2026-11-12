@@ -70,6 +70,29 @@ export async function saveResponse(response: StoredResponse) {
   await f.write(list);
 }
 
+/** Exclui uma resposta pelo id. Retorna false se ela não existir. */
+export async function deleteResponse(id: string): Promise<boolean> {
+  if (mode() === "redis") {
+    const raw = await redis<string[]>(["LRANGE", KEY, 0, -1]);
+    const match = raw.find((item) => {
+      try {
+        return (JSON.parse(item) as StoredResponse).id === id;
+      } catch {
+        return false;
+      }
+    });
+    if (!match) return false;
+    const removed = await redis<number>(["LREM", KEY, 1, match]);
+    return removed > 0;
+  }
+  const f = await fileOps();
+  const list = await f.read();
+  const next = list.filter((r) => r.id !== id);
+  if (next.length === list.length) return false;
+  await f.write(next);
+  return true;
+}
+
 /** Mais recentes primeiro. */
 export async function listResponses(): Promise<StoredResponse[]> {
   if (mode() === "redis") {
