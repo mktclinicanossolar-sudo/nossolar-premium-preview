@@ -42,4 +42,6 @@ Este repositório é uma apresentação independente na Vercel. Não altera `cli
 
 O detalhamento visual, as referências, os prompts das imagens e a validação estão em [DESIGN.md](DESIGN.md).
 
+A pesquisa de satisfação (`/forms`, acessível só por link) e seu painel de respostas estão descritos em [FORMS.md](FORMS.md).
+
 As alterações solicitadas na revisão e a orientação de linguagem humanizada estão em [ALTERACOES.md](ALTERACOES.md).
