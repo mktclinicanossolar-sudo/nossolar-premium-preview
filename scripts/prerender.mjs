@@ -6,11 +6,10 @@ const env = {
   ...loadEnv("production", process.cwd(), "VITE_"),
   ...process.env,
 };
-// Production builds serve clinicanossolar.com.br and are indexable. The
-// *.vercel.app hosts keep "X-Robots-Tag: noindex" through vercel.json, and
-// Vercel preview deployments stay noindex.
-const indexable =
-  env.VITE_INDEXABLE === "true" || process.env.VERCEL_ENV === "production";
+// The page is indexable; the vercel.app preview host gets
+// "X-Robots-Tag: noindex" from vercel.json. Set SITE_NOINDEX=true only to
+// build a copy that must never be indexed.
+const indexable = process.env.SITE_NOINDEX !== "true";
 const officialUrl = (
   env.VITE_SITE_URL || "https://clinicanossolar.com.br"
 ).replace(/\/$/, "");

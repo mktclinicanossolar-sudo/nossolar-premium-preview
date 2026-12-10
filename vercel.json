@@ -4,19 +4,57 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "redirects": [
-    { "source": "/autismo/:path*", "destination": "/#aba", "permanent": false },
-    { "source": "/aba/:path*", "destination": "/#aba", "permanent": false },
-    { "source": "/neuropsicologia/:path*", "destination": "/#neuropsicologia", "permanent": false },
-    { "source": "/terapias/:path*", "destination": "/#terapia-ocupacional", "permanent": false },
-    { "source": "/terapia-ocupacional/:path*", "destination": "/#terapia-ocupacional", "permanent": false },
-    { "source": "/fonoaudiologia/:path*", "destination": "/#fonoaudiologia", "permanent": false },
-    { "source": "/psicologia/:path*", "destination": "/#psicologia", "permanent": false }
+    {
+      "source": "/autismo/:path*",
+      "destination": "/#aba",
+      "permanent": false
+    },
+    {
+      "source": "/aba/:path*",
+      "destination": "/#aba",
+      "permanent": false
+    },
+    {
+      "source": "/neuropsicologia/:path*",
+      "destination": "/#neuropsicologia",
+      "permanent": false
+    },
+    {
+      "source": "/terapias/:path*",
+      "destination": "/#terapia-ocupacional",
+      "permanent": false
+    },
+    {
+      "source": "/terapia-ocupacional/:path*",
+      "destination": "/#terapia-ocupacional",
+      "permanent": false
+    },
+    {
+      "source": "/fonoaudiologia/:path*",
+      "destination": "/#fonoaudiologia",
+      "permanent": false
+    },
+    {
+      "source": "/psicologia/:path*",
+      "destination": "/#psicologia",
+      "permanent": false
+    }
   ],
   "headers": [
     {
       "source": "/(.*)",
-      "has": [{ "type": "host", "value": ".*\.vercel\.app" }],
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ],
+      "has": [
+        {
+          "type": "host",
+          "value": "nossolar-premium-preview.vercel.app"
+        }
+      ]
     }
   ]
 }

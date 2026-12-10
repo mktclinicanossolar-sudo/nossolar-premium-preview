@@ -43,8 +43,8 @@ Referências oficiais: [Google — recursos de IA e SEO](https://developers.goog
 
 Este projeto já atende clinicanossolar.com.br. Para o domínio funcionar como site oficial:
 
-- Builds de produção na Vercel (`VERCEL_ENV=production`) saem com `index, follow`, sitemap e robots com a URL principal.
-- O cabeçalho `X-Robots-Tag: noindex, follow` vale só para os endereços `*.vercel.app`, para a prévia não competir com o domínio.
+- O HTML sai com `index, follow`, sitemap e robots com a URL principal (para gerar uma cópia nunca indexável, use `SITE_NOINDEX=true`).
+- O cabeçalho `X-Robots-Tag: noindex, follow` vale só para nossolar-premium-preview.vercel.app; os outros endereços .vercel.app de deploy já recebem noindex da própria Vercel.
 - A tag do Google Ads (`AW-18412323017`) roda automaticamente em clinicanossolar.com.br e www.clinicanossolar.com.br. Nos endereços de prévia e em desenvolvimento local, só roda com `VITE_ENABLE_ADS=true`.
 - A conversão "Contato | WhatsApp" agora conta cliques no WhatsApp comercial e nos telefones (19) 98893-0792 e (19) 3841-6090, com o parâmetro `contact_channel` (`whatsapp` ou `telefone`). O WhatsApp de recrutamento continua fora.
 - Os caminhos usados nos anúncios (`/autismo`, `/aba`, `/neuropsicologia`, `/terapias`, `/terapia-ocupacional`, `/fonoaudiologia`, `/psicologia`) redirecionam para a especialidade correspondente na página.
