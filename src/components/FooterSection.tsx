@@ -30,7 +30,7 @@ export function FooterSection({
             <h3>Fale com a nossa equipe</h3>
             <a href="#contato">Unidades e contato</a>
             <a href="tel:+5519988930792">(19) 98893-0792</a>
-            <a href="tel:+551938416090">(19) 3841-6090</a>
+            <a href="tel:+5519971175001">(19) 97117-5001</a>
             <button className="text-link" onClick={onOpenCareers}>
               Trabalhe conosco
               <ArrowUpRight size={16} />

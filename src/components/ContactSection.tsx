@@ -43,7 +43,7 @@ export function ContactSection() {
                   <span>
                     <Phone size={16} />
                     <a href="tel:+5519988930792">(19) 98893-0792</a> ·{" "}
-                    <a href="tel:+551938416090">(19) 3841-6090</a>
+                    <a href="tel:+5519971175001">(19) 97117-5001</a>
                   </span>
                   <span>
                     <Clock size={16} />

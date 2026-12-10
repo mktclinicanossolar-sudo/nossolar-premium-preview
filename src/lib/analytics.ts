@@ -10,8 +10,33 @@ declare global {
 export const ADS_ID = "AW-18412323017";
 export const WHATSAPP_CONVERSION = "AW-18412323017/-11YCPHb9_kcEMmB18tE";
 
+// Commercial contact numbers. Recruitment uses another number and must not
+// generate a sales lead.
+const LEAD_WHATSAPP = "/5519988930792";
+const LEAD_PHONES = ["+5519988930792", "+5519971175001"];
+
+// The tag runs on the clinic's official domain (where the Ads campaign sends
+// visitors) or when VITE_ENABLE_ADS=true. The vercel.app preview and local
+// development never record leads.
+function adsEnabled() {
+  if (import.meta.env.VITE_ENABLE_ADS === "true") return true;
+  const host = window.location.hostname.replace(/^www\./, "");
+  return host === "clinicanossolar.com.br";
+}
+
+function leadChannel(link: HTMLAnchorElement): string | null {
+  const href = link.getAttribute("href") || "";
+  if (href.startsWith("tel:")) {
+    return LEAD_PHONES.includes(href.slice(4)) ? "telefone" : null;
+  }
+  if (href.startsWith("https://wa.me/")) {
+    return new URL(href).pathname === LEAD_WHATSAPP ? "whatsapp" : null;
+  }
+  return null;
+}
+
 export function initializeAds() {
-  if (import.meta.env.VITE_ENABLE_ADS !== "true") return;
+  if (!adsEnabled()) return;
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () {
     window.dataLayer!.push(arguments);
@@ -25,12 +50,11 @@ export function initializeAds() {
   document.addEventListener("click", (event) => {
     const target = event.target instanceof Element ? event.target : null;
     const link = target?.closest<HTMLAnchorElement>(
-      'a[href^="https://wa.me/"]',
+      'a[href^="https://wa.me/"], a[href^="tel:"]',
     );
     if (!link) return;
-    const url = new URL(link.href);
-    // Recruitment uses a different number and must not generate a sales lead.
-    if (url.pathname !== "/5519988930792") return;
+    const channel = leadChannel(link);
+    if (!channel) return;
     const location =
       link.closest("section[id]")?.id ||
       (link.closest("header")
@@ -41,6 +65,7 @@ export function initializeAds() {
     window.gtag?.("event", "conversion", {
       send_to: WHATSAPP_CONVERSION,
       cta_location: location,
+      contact_channel: channel,
       transport_type: "beacon",
     });
     // No WhatsApp message, clinical information or visitor identifiers are sent.
