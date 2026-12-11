@@ -35,6 +35,43 @@ function leadChannel(link: HTMLAnchorElement): string | null {
   return null;
 }
 
+// Visitors who arrive from the "avaliação" ads (?origem=avaliacao) get a
+// ready-made WhatsApp message, so the front desk knows the lead wants an
+// assessment. Applied at click time to keep the prerendered HTML unchanged.
+const ORIGIN_KEY = "nl-origem";
+const ORIGIN_MESSAGES: Record<string, string> = {
+  avaliacao:
+    "Olá! Vi o anúncio no Google e gostaria de agendar uma avaliação na Clínica Nosso Lar.",
+};
+
+export function initializeLeadOrigin() {
+  let origin: string | null = null;
+  try {
+    const fromUrl = new URLSearchParams(window.location.search).get("origem");
+    if (fromUrl && ORIGIN_MESSAGES[fromUrl]) {
+      sessionStorage.setItem(ORIGIN_KEY, fromUrl);
+    }
+    origin = sessionStorage.getItem(ORIGIN_KEY);
+  } catch {
+    return;
+  }
+  const message = origin ? ORIGIN_MESSAGES[origin] : undefined;
+  if (!message) return;
+  document.addEventListener(
+    "click",
+    (event) => {
+      const target = event.target instanceof Element ? event.target : null;
+      const link = target?.closest<HTMLAnchorElement>('a[href^="https://wa.me/"]');
+      if (!link) return;
+      const url = new URL(link.href);
+      if (url.pathname !== LEAD_WHATSAPP) return;
+      url.searchParams.set("text", message);
+      link.href = url.toString();
+    },
+    true,
+  );
+}
+
 export function initializeAds() {
   if (!adsEnabled()) return;
   window.dataLayer = window.dataLayer || [];

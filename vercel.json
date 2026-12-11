@@ -5,6 +5,11 @@
   "outputDirectory": "dist",
   "redirects": [
     {
+      "source": "/avaliacao",
+      "destination": "/?origem=avaliacao#neuropsicologia",
+      "permanent": false
+    },
+    {
       "source": "/autismo/:path*",
       "destination": "/#aba",
       "permanent": false
