@@ -13,7 +13,7 @@ export function createStructuredData(siteUrl: string) {
         "@id": organization,
         name: "Clínica Nosso Lar",
         alternateName: "Clínica Comportamental Nosso Lar",
-        url: "https://clinicanossolar.com.br/",
+        url: "https://www.clinicanossolar.com.br/",
         logo: `${base}/nosso_lar_logo.svg`,
         description:
           "Clínica comportamental e multidisciplinar em Mogi Guaçu, com atendimento a crianças, adolescentes e adultos com autismo e outras necessidades do desenvolvimento.",

@@ -11,7 +11,7 @@ const env = {
 // build a copy that must never be indexed.
 const indexable = process.env.SITE_NOINDEX !== "true";
 const officialUrl = (
-  env.VITE_SITE_URL || "https://clinicanossolar.com.br"
+  env.VITE_SITE_URL || "https://www.clinicanossolar.com.br"
 ).replace(/\/$/, "");
 const previewHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 const publicUrl =
